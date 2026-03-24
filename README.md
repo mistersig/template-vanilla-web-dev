@@ -1,4 +1,4 @@
-# vite-vanilla-template
+# template-vanilla-web-dev
 
 A starter template for vanilla JavaScript projects — no framework, no opinions on what you build. Structured for GIS/data-viz work but general enough for anything.
 
@@ -7,7 +7,7 @@ A starter template for vanilla JavaScript projects — no framework, no opinions
 ## What's in here
 
 ```
-vite-vanilla-template/
+template-vanilla-web-dev/
 ├── public/               # Static assets served as-is (favicon, raw files)
 │   └── favicon.svg
 ├── src/
@@ -34,25 +34,60 @@ You don't clone this — you scaffold it fresh with Vite, then restructure to ma
 
 ### 1. One-time machine setup (skip if already done)
 
-```bash
-# Install nvm — manages Node versions
-# Mac/Linux: https://github.com/nvm-sh/nvm
-# Windows:   https://github.com/coreybutler/nvm-windows
+You need Node installed on your machine. If you already have it, run `node --version` to confirm and move on.
 
-# Then install Node LTS (22):
-nvm install 22
-nvm alias default 22
-
-# Verify:
-node --version   # v22.x.x
-npm --version    # comes with Node, no separate install
-```
-
+If not, install **nvm** (Node Version Manager) first — it lets you install Node and switch versions if you ever need to.
 > **Why nvm?** Same reason you use conda — different projects need different Node versions. nvm lets you switch instantly.
 
-> **Pin the version per project:** add a `.nvmrc` file to your project root containing just `22`. Then anyone who clones the repo can run `nvm use` to get the right version automatically — same idea as `environment.yml` in conda.
+- Mac/Linux: https://github.com/nvm-sh/nvm
+- Windows: https://github.com/coreybutler/nvm-windows (installer: https://github.com/coreybutler/nvm-windows/releases)
+
+#### Picking a Node version
+
+Once nvm is installed, check what's available:
+
+```bash
+nvm list available
+```
+
+The output has four columns — only one matters:
+
+| Column | What it means |
+|---|---|
+| **LTS** | Long Term Support — stable, well-tested, use this |
+| CURRENT | Cutting edge, not recommended for most projects |
+| OLD STABLE / OLD UNSTABLE | Ancient versions, ignore |
+
+Install the top version from the LTS column and make it your default. At the time of writing the latest was as follows:
+
+```bash
+nvm install 24.14.0
+nvm use 24.14.0
+```
+
+On Windows, `nvm use` persists across new terminals so there's no separate "set as default" step. To switch versions later, run both commands again with the new version number.
+
+#### Verify
+
+```bash
+node --version   # v24.x.x
+npm --version    # comes bundled with Node, no separate install
+```
+
+#### npm versions
+
+npm is bundled with Node so it updates automatically when you switch Node versions. You can update it independently if needed:
+
+```bash
+npm install -g npm@latest    # update to latest
+npm install -g npm@10.8.1   # or pin to a specific version
+npm view npm version         # check the current latest version
+```
+
+In practice you rarely need to touch npm's version directly — it's only relevant if a project explicitly requires it.
 
 ---
+
 
 ### 2. Scaffold with Vite
 
