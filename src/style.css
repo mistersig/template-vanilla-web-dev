@@ -1,0 +1,56 @@
+/* src/style.css — global styles */
+
+/* 1. Reset & base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  color: #1a1a1a;
+  background: #f5f5f4;
+}
+
+/* 2. App shell layout — sidebar + map side by side */
+#app {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  grid-template-rows: 100vh;
+  height: 100vh;
+}
+
+/* 3. Map container
+   Leaflet / ArcGIS need an explicit height — they won't size themselves. */
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+/* 4. Sidebar */
+#sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #fff;
+  border-right: 1px solid #e5e7eb;
+  overflow-y: auto;
+}
+
+/* 5. Loading / error states */
+.loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 0.875rem;
+  padding: 0.75rem;
+  background: #fef2f2;
+  border-radius: 4px;
+}
